@@ -1,0 +1,489 @@
+body{
+    margin: 0;
+    background-image: url(https://www.shutterstock.com/image-vector/8bit-pixel-art-retro-game-600nw-2598115175.jpg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+#overlay{
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: space-evenly ;
+    align-items: center;
+    flex-direction: column;
+}
+#buttonOverlay{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    flex-direction: row;
+    gap: 35px;
+}
+#twoplayer{
+    background-image: url(images/2playerlogo.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#threeplayer{
+    background-image: url(images/3playerlogo.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#fourplayer{
+    background-image: url(images/4playerlogo.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.overlayButton{
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    background-color: brown;
+    transform: translateY(-170px);
+}
+.overlayButton:hover{
+    opacity: 0.7;
+    box-shadow: 0 0 15px grey;
+    
+}
+#welcomeText{
+    font-size: 45px;
+    transform: translateY(-50px);
+    color: rgb(206, 17, 17);
+}
+#overlayText{
+    transform: translateY(-100px);
+    color: rgb(23, 197, 87);
+}
+#chnrxn{
+    margin: 0;
+    justify-self: left;
+}
+#turnInfo{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+
+}
+#header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    height:40px;
+    padding: 0px 10px;
+    border-bottom: 2px solid black;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+#rightheader{
+    display: flex;
+    gap:30px;
+}
+
+#rightheader p{
+    margin:0px;
+    padding: 0px 20px
+}
+.grids{
+    background-image:linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104));
+    height:50px;
+    width:50px;
+    border:1px solid black;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+}
+
+#container{
+    display: grid;
+    grid-template-columns: repeat(6,50px);
+    align-items: center;
+    margin-top: 10px;
+}
+.containerred{
+    border: 5px solid rgb(97, 9, 9);
+}
+.containerblue{
+    border: 5px solid rgb(17, 17, 127);
+}
+.containeryellow{
+    border:5px solid rgb(130, 130, 10)
+}
+.containergreen{
+    border: 5px solid rgb(19, 104, 19);
+}
+#wrapper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+}
+
+.grids:hover{
+    background-image:linear-gradient(rgb(11, 47, 52),rgb(26, 108, 147));
+}
+
+.redAtom1{
+     background-image: linear-gradient(red, rgb(94, 16, 16));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+}
+.blueAtom1{
+    background-image: linear-gradient(blue, rgb(6, 24, 78));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+}
+.yellowAtom1{
+    background-image: linear-gradient(yellow,rgb(103, 103, 10));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+}
+.greenAtom1{
+    background-image: linear-gradient(green, rgb(20, 77, 20));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+}
+.redAtomRight2{
+    background-image: linear-gradient(red, rgb(94, 16, 16));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+     position: absolute;
+     transform: translateX(5px);
+}
+.redAtomLeft2{
+    background-image: linear-gradient(red, rgb(94, 16, 16));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+     position: absolute;
+     transform: translatex(-5px);
+}
+.blueAtomRight2{
+    background-image: linear-gradient(blue, rgb(6, 24, 78));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+     position: absolute;
+     transform: translateX(5px);
+}
+.blueAtomLeft2{
+    background-image: linear-gradient(blue, rgb(6, 24, 78));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+     position: absolute;
+     transform: translateX(-5px);
+} 
+.yellowAtomRight2{
+    background-image: linear-gradient(yellow,rgb(103, 103, 10));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+     position: absolute;
+     transform: translateX(5px);
+}
+.yellowAtomLeft2{
+     background-image: linear-gradient(yellow,rgb(103, 103, 10));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+     position: absolute;
+     transform: translatex(-5px);
+}
+.greenAtomRight2{
+    background-image: linear-gradient(green, rgb(20, 77, 20));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+     position: absolute;
+     transform: translateX(5px);
+}
+.greenAtomLeft2{
+    background-image: linear-gradient(green, rgb(20, 77, 20));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 16px;
+     width: 16px;
+     position: absolute;
+     transform: translatex(-5px);
+}
+.redAtomRight3{
+    background-image: linear-gradient(red, rgb(94, 16, 16));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translate(6px,4px);
+}
+.redAtomLeft3{
+    background-image: linear-gradient(red, rgb(94, 16, 16));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translate(-6px,4px);
+}
+.redAtomTop3{
+    background-image: linear-gradient(red, rgb(94, 16, 16));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translateY(-4px);
+}
+.blueAtomRight3{
+    background-image: linear-gradient(blue, rgb(6, 24, 78));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translate(6px,4px);
+}
+.blueAtomLeft3{
+    background-image: linear-gradient(blue, rgb(6, 24, 78));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translate(-6px,4px);
+}
+.blueAtomTop3{
+    background-image: linear-gradient(blue, rgb(6, 24, 78));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+    transform: translateY(-4px);
+}
+.yellowAtomRight3{
+    background-image: linear-gradient(yellow,rgb(103, 103, 10));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translate(6px,4px);
+}
+.yellowAtomLeft3{
+    background-image: linear-gradient(yellow,rgb(103, 103, 10));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translate(-6px,4px);
+}
+.yellowAtomTop3{
+    background-image: linear-gradient(yellow,rgb(103, 103, 10));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translateY(-4px);
+}
+.greenAtomRight3{
+    background-image: linear-gradient(green, rgb(20, 77, 20));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translate(6px,4px);
+}
+.greenAtomLeft3{
+    background-image: linear-gradient(green, rgb(20, 77, 20));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translate(-6px,4px);
+}
+.greenAtomTop3{
+    background-image: linear-gradient(green, rgb(20, 77, 20));
+     border: 1px solid black;
+     border-radius: 50%;
+     height: 14px;
+     width: 14px;
+     position: absolute;
+     transform: translateY(-4px);
+}
+
+
+#redPoints{
+   color: rgb(213, 18, 18);
+}
+#bluePoints{
+    color: blue;
+}
+#yellowPoints{
+    color:yellow;
+}
+#greenPoints{
+    color: lightgreen;
+}
+.makeItRed{
+    color: rgb(213, 18, 18);
+}
+#pauseResume{
+    border: 1px solid black;
+    border-radius: 20px;
+    height: 30px;
+    width:150px;
+    background-image: linear-gradient(blue,rgb(5, 5, 79));
+    color: yellow;
+}
+.end{
+     border: 1px solid black;
+    border-radius: 22px;
+    height: 30px;
+    width:150px;
+    background-image : linear-gradient(red,rgb(97, 7, 7));
+    color: white;
+}
+.restart{
+    border: 1px solid black;
+    border-radius: 22px;
+    height: 30px;
+    width:150px;
+    background-image : linear-gradient(green,rgb(4, 62, 4));
+    color: white;
+}
+#buttons{
+    width: 330px;
+    display: flex;
+    justify-content: space-evenly;
+    margin-left: auto;
+    margin-right: 10px;
+}
+#buttonAndTurnInfo{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    height: auto;
+    margin-top: 10px;
+    position: relative;
+}
+@media screen and (max-width:910px){
+    body{
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        position: static;
+        padding-bottom: 50px;
+    }
+    #header{
+        flex-wrap: wrap;
+        height: auto;
+        justify-content: flex-start;
+        padding: 6px 10px;
+    }
+    #leftheader{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 30px;
+    }
+    #chnrxn{
+        width: 50%;
+        font-size: 20px;
+        margin: 0;
+        white-space: nowrap;
+    }
+    #turnInfo{
+        flex: 1;
+        text-align: center;
+        font-size: 16px;
+        margin: 0;
+        white-space: nowrap;
+        transform: none;
+        position: static;
+    }
+    #rightheader{
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+        height: 40px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    #rightheader p {
+        font-size: 15px;
+        padding: 0;
+        width: 50%;
+        padding: 0;
+        margin: 0;
+        text-align: center;
+    }
+    #buttons{
+        position: static;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap:20px;
+        padding: 8px 0px;
+        background-color: rgba(0, 0, 0, 0.3);
+        border-bottom: 2px solid black;
+
+    }
+    #wrapper{
+        height: auto;
+        flex: 1;
+        
+    }
+    #container{
+    display: grid;
+    grid-template-columns: repeat(6,min(50px,14vw));
+    align-items: center;
+    margin-top: 10px;
+}
+    .grids{
+        width: min(50px, 14vw);
+        height: min(50px, 14vw);
+    }
+}
+
+   

@@ -1,0 +1,792 @@
+const container = document.querySelector('#container');
+let headerElement = document.querySelector('#chnrxn');
+headerElement.addEventListener('click',function(){
+    location.reload();
+})
+container.classList.add("containerred");
+for(let i = 1;i<=12;i++){
+    for(let j=1;j<=6;j++){
+        let div = document.createElement('div');
+        div.classList.add('grids');
+        div.id=`cell${i}${j}`;
+        div.row=i;
+        div.col=j;
+        container.append(div);
+    }
+}
+let caparr = [];
+for(let i=1;i<=12;i++){
+    caparr[i]=[];
+}
+let infoarr = [];
+for(let i=1;i<=12;i++){
+    infoarr[i]=[];
+}
+for(let i=1;i<=12;i++){
+    for(let j=1;j<=6;j++){
+        if(i===1||i===12){
+            if(j==1||j==6){
+                caparr[i][j]=2;
+            }
+            else{
+                caparr[i][j]=3;
+            }
+        }
+        else if(j==1||j==6){
+            caparr[i][j]=3;
+        }
+        else{
+            caparr[i][j]=4;
+        }
+    }
+}
+for(let i=1;i<=12;i++){
+    for(let j=1;j<=6;j++){
+        infoarr[i][j]={
+            atoms : 0,
+            owner : null
+        }
+    }
+}
+let noOfPlayers;
+
+playerColor = ["red","blue","yellow","green"];
+let players=[];
+let playerIndex=0;
+let info = document.getElementById("turnInfo");
+const clickAudio = new Audio("audios/dogwolf123-retro-zap-sound-01-474786.mp3");
+const wrongClickAudio = new Audio("audios/floraphonic-90s-game-ui-5-185098.mp3");
+const explosionAudio = new Audio("audios/universfield-epic-cinematic-explosion-454857.mp3");
+function switchPlayer(){
+    if(!end){
+    playerIndex++;
+    if(playerIndex>=noOfPlayers){
+        playerIndex=0;
+    }
+    if(players[playerIndex].alive==false){
+    switchPlayer();
+    }
+    else{
+        currentPlayer=players[playerIndex];
+    }
+    playerTimer=15;
+    container.classList.remove("containerred");
+    container.classList.remove("containerblue");
+    container.classList.remove("containeryellow");
+    container.classList.remove("containergreen");
+    container.classList.add(`container${currentPlayer.color}`);
+    info.textContent=`${currentPlayer.color} Player's Turn`;
+}
+}
+
+let redIndicator = document.getElementById("redPoints");
+let blueIndicator = document.getElementById("bluePoints");
+let yellowIndicator = document.getElementById("yellowPoints");
+let greenIndicator = document.getElementById("greenPoints");
+let yellowPointsIndicator = document.getElementById("yellowPointsIndicator");
+let greenPointsIndicator = document.getElementById("greenPointsIndicator");
+redIndicator.textContent=0;
+blueIndicator.textContent=0;
+yellowIndicator.textContent=0;
+greenIndicator.textContent=0;
+function firstclick(row,col){
+    if(infoarr[row][col].owner===null){
+    infoarr[row][col].atoms = caparr[row][col]-1;
+    infoarr[row][col].owner=currentPlayer.color;
+    currentPlayer.alive=true;
+    clickAudio.currentTime=0;
+    clickAudio.play();
+
+    if(infoarr[row][col].atoms===1){
+        let atom = document.createElement("div")
+        if(currentPlayer.color=="red"){
+            atom.classList.add("redAtom1")
+            redIndicator.textContent=Number(redIndicator.textContent)+infoarr[row][col].atoms;
+            players[0].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color=="blue"){
+            atom.classList.add("blueAtom1")
+            blueIndicator.textContent=Number(blueIndicator.textContent)+infoarr[row][col].atoms;
+            players[1].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color=="yellow"){
+            atom.classList.add("yellowAtom1")
+            yellowIndicator.textContent=Number(yellowIndicator.textContent)+infoarr[row][col].atoms;
+            players[2].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color=="green"){
+            atom.classList.add("greenAtom1")
+            greenIndicator.textContent=Number(greenIndicator.textContent)+infoarr[row][col].atoms;
+            players[3].points+=infoarr[row][col].atoms;
+        }
+        
+        document.getElementById(`cell${row}${col}`).append(atom);
+    }
+    else if (infoarr[row][col].atoms===2){
+        let atom1 = document.createElement("div");
+        let atom2 = document.createElement("div");
+        if(currentPlayer.color==="red"){
+            atom1.classList.add("redAtomRight2");
+            atom2.classList.add("redAtomLeft2");
+            redIndicator.textContent=Number(redIndicator.textContent)+infoarr[row][col].atoms;
+            players[0].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color==="blue"){
+         atom1.classList.add("blueAtomRight2");
+            atom2.classList.add("blueAtomLeft2");
+           blueIndicator.textContent=Number(blueIndicator.textContent)+infoarr[row][col].atoms;
+           players[1].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color==="yellow"){
+         atom1.classList.add("yellowAtomRight2");
+            atom2.classList.add("yellowAtomLeft2");
+           yellowIndicator.textContent=Number(yellowIndicator.textContent)+infoarr[row][col].atoms;
+           players[2].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color==="green"){
+         atom1.classList.add("greenAtomRight2");
+            atom2.classList.add("greenAtomLeft2");
+           greenIndicator.textContent=Number(greenIndicator.textContent)+infoarr[row][col].atoms;
+           players[3].points+=infoarr[row][col].atoms;
+        }
+        document.getElementById(`cell${row}${col}`).append(atom1);
+        document.getElementById(`cell${row}${col}`).append(atom2);
+
+
+    }
+    else if(infoarr[row][col].atoms===3){
+        let atom1 = document.createElement("div");
+        let atom2 = document.createElement("div");
+        let atom3 = document.createElement("div");
+        if(currentPlayer.color==="red"){
+            atom1.classList.add("redAtomRight3");
+            atom2.classList.add("redAtomLeft3");
+            atom3.classList.add("redAtomTop3");
+            redIndicator.textContent=Number(redIndicator.textContent)+infoarr[row][col].atoms;
+            players[0].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color==="blue"){
+            atom1.classList.add("blueAtomRight3");
+            atom2.classList.add("blueAtomLeft3");
+            atom3.classList.add("blueAtomTop3");
+            blueIndicator.textContent=Number(blueIndicator.textContent)+infoarr[row][col].atoms;
+            players[1].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color==="yellow"){
+            atom1.classList.add("yellowAtomRight3");
+            atom2.classList.add("yellowAtomLeft3");
+            atom3.classList.add("yellowAtomTop3");
+            yellowIndicator.textContent=Number(yellowIndicator.textContent)+infoarr[row][col].atoms;
+            players[2].points+=infoarr[row][col].atoms;
+        }
+        else if(currentPlayer.color==="green"){
+            atom1.classList.add("greenAtomRight3");
+            atom2.classList.add("greenAtomLeft3");
+            atom3.classList.add("greenAtomTop3");
+            greenIndicator.textContent=Number(greenIndicator.textContent)+infoarr[row][col].atoms;
+            players[3].points+=infoarr[row][col].atoms;
+        }
+        document.getElementById(`cell${row}${col}`).append(atom1);
+        document.getElementById(`cell${row}${col}`).append(atom2);
+        document.getElementById(`cell${row}${col}`).append(atom3);
+    
+        
+    }
+    switchPlayer();
+    }
+    else{
+        wrongClickAudio.currentTime=0;
+        wrongClickAudio.play();
+         document.getElementById(`cell${row}${col}`).style.backgroundImage= "linear-gradient(rgb(106, 4, 4),rgb(26, 19, 19))";
+        setTimeout(function(){
+            document.getElementById(`cell${row}${col}`).style.backgroundImage="linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104))";
+            
+        },1000)
+        check--;
+    }
+}
+function checkAliveAndWinner(){
+for(let k=0;k<noOfPlayers;k++){
+    let isAlive = false;
+if(players[k].alive==false){
+    continue;
+}
+else{
+    for(let i=1;i<=12;i++){
+        for(let j=1;j<=6;j++){
+            if(infoarr[i][j].owner===players[k].color){
+                       isAlive=true;
+                       break;
+            }
+        }
+    }
+    if(isAlive==false){
+        players[k].alive=false;
+        noOfAlive--;
+    }
+}
+}
+let count = 0;
+let x;
+for(let k=0;k<noOfPlayers;k++){
+    if(players[k].alive==false){
+        count++;
+    }
+    else{
+        x = k;
+    }
+}
+if(count>=noOfPlayers-1){
+ setTimeout(function(){
+            window.alert(`${players[x].color} has won the game!`);
+        },500)
+        info.textContent=`${players[x].color} player has Won`;
+        clearInterval(playerTimerInterval);
+        clearInterval(gameTimerInterval);
+        pauseResumeButton.remove();
+        end=true;
+        endButton.textContent="RESTART";
+        endButton.classList.remove("end");
+        endButton.classList.add("restart");
+        container.classList.remove("containerred");
+    container.classList.remove("containerblue");
+    container.classList.remove("containeryellow");
+    container.classList.remove("containergreen");
+    container.classList.add(`container${players[x].color}`);
+}
+
+}
+let wrongClick=0;
+function click(row,col){
+    if(infoarr[row][col].owner==currentPlayer.color){
+    clickAudio.currentTime=0;
+    clickAudio.play();
+    infoarr[row][col].atoms++;
+    document.getElementById(`cell${row}${col}`).innerHTML="";
+    if(caparr[row][col]==infoarr[row][col].atoms){
+        explode(row,col);
+       
+        
+    }
+    else{
+        infoarr[row][col].owner=currentPlayer.color;
+        if (infoarr[row][col].atoms===2){
+        let atom1 = document.createElement("div");
+        let atom2 = document.createElement("div");
+        if(currentPlayer.color==="red"){
+            atom1.classList.add("redAtomRight2");
+            atom2.classList.add("redAtomLeft2");
+        }
+        else if(currentPlayer.color==="blue"){
+         atom1.classList.add("blueAtomRight2");
+            atom2.classList.add("blueAtomLeft2");
+        }
+        else if(currentPlayer.color==="yellow"){
+         atom1.classList.add("yellowAtomRight2");
+            atom2.classList.add("yellowAtomLeft2");
+        }
+        else if(currentPlayer.color==="green"){
+         atom1.classList.add("greenAtomRight2");
+            atom2.classList.add("greenAtomLeft2");
+        }
+        document.getElementById(`cell${row}${col}`).append(atom1);
+        document.getElementById(`cell${row}${col}`).append(atom2);
+
+
+    }
+    else if(infoarr[row][col].atoms===3){
+        let atom1 = document.createElement("div");
+        let atom2 = document.createElement("div");
+        let atom3 = document.createElement("div");
+        if(currentPlayer.color==="red"){
+            atom1.classList.add("redAtomRight3");
+            atom2.classList.add("redAtomLeft3");
+            atom3.classList.add("redAtomTop3");
+        }
+        else if(currentPlayer.color==="blue"){
+            atom1.classList.add("blueAtomRight3");
+            atom2.classList.add("blueAtomLeft3");
+            atom3.classList.add("blueAtomTop3");
+        }
+        else if(currentPlayer.color==="yellow"){
+            atom1.classList.add("yellowAtomRight3");
+            atom2.classList.add("yellowAtomLeft3");
+            atom3.classList.add("yellowAtomTop3");
+        }
+        else if(currentPlayer.color==="green"){
+            atom1.classList.add("greenAtomRight3");
+            atom2.classList.add("greenAtomLeft3");
+            atom3.classList.add("greenAtomTop3");
+        }
+        document.getElementById(`cell${row}${col}`).append(atom1);
+        document.getElementById(`cell${row}${col}`).append(atom2);
+        document.getElementById(`cell${row}${col}`).append(atom3);
+    
+        
+    }
+      if(currentPlayer.color==="red"){
+        redIndicator.textContent=Number(redIndicator.textContent)+1;
+        players[0].points+=1;
+      }
+      else if(currentPlayer.color==="blue"){
+        blueIndicator.textContent=Number(blueIndicator.textContent)+1;
+        players[1].points+=1;
+      }
+      else if(currentPlayer.color==="yellow"){
+        yellowIndicator.textContent=Number(yellowIndicator.textContent)+1;
+        players[2].points+=1;
+      }
+      else if(currentPlayer.color==="green"){
+        greenIndicator.textContent=Number(greenIndicator.textContent)+1;
+        players[3].points+=1;
+      }
+    }
+    checkAliveAndWinner();
+    switchPlayer();
+    wrongClick=0;
+    }
+    else{
+        wrongClickAudio.currentTime=0;
+        wrongClickAudio.play();
+         wrongClick++;
+        document.getElementById(`cell${row}${col}`).style.backgroundImage= "linear-gradient(rgb(106, 4, 4),rgb(26, 19, 19))";
+        setTimeout(function(){
+            document.getElementById(`cell${row}${col}`).style.backgroundImage="linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104))";
+            
+        },1000)
+        if(wrongClick>2){
+    window.alert("Pls Press only the grids you own!");
+    wrongClick=0;
+}
+    }
+    
+}
+
+function explode(row,col){
+    explosionAudio.currentTime=0;
+    explosionAudio.play();
+     infoarr[row][col].owner=null
+     infoarr[row][col].atoms=0;
+     document.getElementById(`cell${row}${col}`).innerHTML='';
+     if(row+1<=12){
+        eclick(row+1,col);
+     }
+     if(row-1>=1){
+        eclick(row-1,col);
+     }
+     if(col+1<=6){
+        eclick(row,col+1);
+     }
+     if(col-1>=1){
+        eclick(row,col-1);
+     }
+     
+}
+function eclick(row,col){
+    infoarr[row][col].owner = currentPlayer.color;
+    infoarr[row][col].atoms++;
+    if(currentPlayer.color==="red"){
+        redIndicator.textContent=Number(redIndicator.textContent)+1;
+        players[0].points+=1;
+    }
+    else if(currentPlayer.color==="blue"){
+        blueIndicator.textContent=Number(blueIndicator.textContent)+1;
+        players[1].points+=1;
+    }
+    else if(currentPlayer.color==="yellow"){
+        yellowIndicator.textContent=Number(yellowIndicator.textContent)+1;
+        players[2].points+=1;
+    }
+    else if(currentPlayer.color==="green"){
+        greenIndicator.textContent=Number(greenIndicator.textContent)+1;
+        players[3].points+=1;
+    }
+
+
+    document.getElementById(`cell${row}${col}`).innerHTML="";
+    if(caparr[row][col]==infoarr[row][col].atoms){
+        explode(row,col);
+        return;
+    }
+    if(infoarr[row][col].atoms===1){
+        let atom = document.createElement("div")
+        if(currentPlayer.color==="red"){
+            atom.classList.add("redAtom1")
+        }
+        else if(currentPlayer.color==="blue"){
+            atom.classList.add("blueAtom1")
+        }
+        else if(currentPlayer.color==="yellow"){
+            atom.classList.add("yellowAtom1")
+        }
+        else if(currentPlayer.color==="green"){
+            atom.classList.add("greenAtom1")
+        }
+        
+        document.getElementById(`cell${row}${col}`).append(atom);
+    }
+    else if (infoarr[row][col].atoms===2){
+        let atom1 = document.createElement("div");
+        let atom2 = document.createElement("div");
+        if(currentPlayer.color==="red"){
+            atom1.classList.add("redAtomRight2");
+            atom2.classList.add("redAtomLeft2");
+        }
+        else if(currentPlayer.color==="blue"){
+         atom1.classList.add("blueAtomRight2");
+            atom2.classList.add("blueAtomLeft2");
+        }
+        else if(currentPlayer.color==="yellow"){
+         atom1.classList.add("yellowAtomRight2");
+            atom2.classList.add("yellowAtomLeft2");
+        }
+        else if(currentPlayer.color==="green"){
+         atom1.classList.add("greenAtomRight2");
+            atom2.classList.add("greenAtomLeft2");
+        }
+        document.getElementById(`cell${row}${col}`).append(atom1);
+        document.getElementById(`cell${row}${col}`).append(atom2);
+
+
+    }
+    else if(infoarr[row][col].atoms===3){
+        let atom1 = document.createElement("div");
+        let atom2 = document.createElement("div");
+        let atom3 = document.createElement("div");
+        if(currentPlayer.color==="red"){
+            atom1.classList.add("redAtomRight3");
+            atom2.classList.add("redAtomLeft3");
+            atom3.classList.add("redAtomTop3");
+        }
+        else if(currentPlayer.color==="blue"){
+            atom1.classList.add("blueAtomRight3");
+            atom2.classList.add("blueAtomLeft3");
+            atom3.classList.add("blueAtomTop3");
+        }
+        else if(currentPlayer.color==="yellow"){
+            atom1.classList.add("yellowAtomRight3");
+            atom2.classList.add("yellowAtomLeft3");
+            atom3.classList.add("yellowAtomTop3");
+        }
+        else if(currentPlayer.color==="green"){
+            atom1.classList.add("greenAtomRight3");
+            atom2.classList.add("greenAtomLeft3");
+            atom3.classList.add("greenAtomTop3");
+        }
+        document.getElementById(`cell${row}${col}`).append(atom1);
+        document.getElementById(`cell${row}${col}`).append(atom2);
+        document.getElementById(`cell${row}${col}`).append(atom3);
+    
+        
+    }
+    
+}
+
+
+let check=0;
+let gridElements = document.querySelectorAll(".grids");
+function clickListener(){
+if(paused){
+     wrongClickAudio.currentTime=0;
+        wrongClickAudio.play();
+        wrongClick++;
+        document.getElementById(`cell${this.row}${this.col}`).style.backgroundImage= "linear-gradient(rgb(106, 4, 4),rgb(26, 19, 19))";
+       let currentGrid = this;
+        setTimeout(function(){
+            document.getElementById(`cell${currentGrid.row}${currentGrid.col}`).style.backgroundImage="linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104))";
+            
+        },1000);
+        if(wrongClick>2){
+    window.alert("The Game is Paused");
+    wrongClick=0;
+        }
+        return;
+}
+if(end){
+     wrongClickAudio.currentTime=0;
+        wrongClickAudio.play();
+        wrongClick++;
+        document.getElementById(`cell${this.row}${this.col}`).style.backgroundImage= "linear-gradient(rgb(106, 4, 4),rgb(26, 19, 19))";
+       let currentGrid = this;
+        setTimeout(function(){
+            document.getElementById(`cell${currentGrid.row}${currentGrid.col}`).style.backgroundImage="linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104))";
+            
+        },1000);
+        if(wrongClick>2){
+    window.alert("The Game has Ended");
+    wrongClick=0;
+        }
+        return;
+}
+
+if(check>=noOfPlayers){
+            click(this.row,this.col);
+        }
+        else{
+            firstclick(this.row,this.col);
+            check++;
+        }
+if(check===1){
+    TimerStart();
+}
+}
+
+let gameTimer = 180;
+let playerTimer = 15;
+let gameTimerInfo = document.getElementById("gameTimer");
+let playerTimerInfo = document.getElementById("playerTimer");
+let gameTimerInterval;
+let playerTimerInterval;
+function TimerStart(){  
+    gameTimerInterval = setInterval(gameTimerIntervalFunction,1000);
+    playerTimerInterval = setInterval(playerTimerIntervalFunction,1000);
+}
+function gameTimerIntervalFunction(){
+   printGameTimer(gameTimer);
+   announceWinner1();
+   gameTimer--;
+}
+function printGameTimer(){
+    if(gameTimer<=30){
+        gameTimerInfo.classList.add("makeItRed");
+    }
+    else{
+        gameTimerInfo.classList.remove("makeItRed");
+    }
+let minutes = Math.floor(gameTimer/60);
+let seconds = gameTimer%60;
+if(seconds<10){
+gameTimerInfo.textContent=`0${minutes}:0${seconds}`;
+}
+else{
+    gameTimerInfo.textContent=`0${minutes}:${seconds}`;
+}
+
+}
+function announceWinner1(){
+if(gameTimer==0){
+    gameTimerInfo.textContent="0:00";
+    let max = players[0].points;
+    let maxArray = [players[0].color];
+    for(let i=1;i<noOfPlayers;i++){
+        if(players[i].points>max && players[i].alive==true){
+            maxArray.pop();
+            maxArray.push(players[i].color);
+        }
+        else if(players[i].points==max && players[i].alive==true){
+            maxArray.push(players[i].color);
+        }
+    }
+    if(maxArray.length==1){
+        setTimeout(()=>{
+                window.alert(`${maxArray[0]} has won the game`);
+
+            },500);
+        info.textContent=`${maxArray[0]} Player has won`;
+    }
+    else if(maxArray.length==2){
+        setTimeout(()=>{
+                window.alert(`${maxArray[0]} and ${maxArray[1]} has won the game`);
+
+            },500);
+        info.textContent=`${maxArray[0]} and ${maxArray[2]} has won`;
+    }
+    else if(maxArray.length==3){
+        setTimeout(()=>{
+                window.alert(`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won the game`);
+
+            },500);
+        info.textContent=`${maxArray[0]},${maxArray[2]} and ${maxArray[2]} has won`;
+    }
+    else if(maxArray.length==4){
+        setTimeout(()=>{
+                window.alert("The game is a Tie");
+
+            },500);
+        info.textContent="The game is a Tie";
+    }
+
+    clearInterval(gameTimerInterval);
+    clearInterval(playerTimerInterval);
+    end=true;
+    endButton.textContent="RESTART";
+    endButton.classList.remove("end");
+    endButton.classList.add("restart");
+    pauseResumeButton.remove();
+}
+}
+
+
+function playerTimerIntervalFunction(){
+   printPlayerTimer();
+   if(playerTimer==0){
+        playerTimerInfo.textContent="0:00"
+        currentPlayer.alive=false;
+        checkAliveAndWinner();
+        if(!end){
+            for(let i=1;i<=12;i++){
+                for(let j=1;j<=6;j++){
+                    if(infoarr[i][j].owner==currentPlayer.color){
+                        document.getElementById(`cell${i}${j}`).innerHTML="";
+                        infoarr[i][j].owner=null;
+                        infoarr[i][j].atoms=0;
+                    }
+                }
+            }
+            switchPlayer();
+            return;
+        }
+        else{
+             for(let i=1;i<=12;i++){
+                for(let j=1;j<=6;j++){
+                    if(infoarr[i][j].owner==currentPlayer.color){
+                        document.getElementById(`cell${i}${j}`).innerHTML="";
+                        infoarr[i][j].owner=null;
+                        infoarr[i][j].atoms=0;
+                    }
+                }
+            }
+            
+        }
+    }
+   playerTimer--;
+} 
+function printPlayerTimer(){
+if(playerTimer<=5){
+        playerTimerInfo.classList.add("makeItRed");
+    }
+    else{
+        playerTimerInfo.classList.remove("makeItRed");
+    }
+let seconds = playerTimer%60;
+if(seconds<10){
+playerTimerInfo.textContent=`0:0${seconds}`;
+}
+else{
+    playerTimerInfo.textContent=`0:${seconds}`;
+}
+
+}
+let currinfo="";
+let paused = false;
+const pauseResumeButton = document.getElementById("pauseResume");
+const endButton = document.getElementById("end");
+endButton.classList.add("end");
+let end = false;
+let noOfAlive;
+
+const overlay = document.getElementById("overlay");
+let twoPlayerButton = document.getElementById("twoplayer");
+let threePlayerButton = document.getElementById("threeplayer");
+let fourPlayerButton = document.getElementById("fourplayer");
+twoPlayerButton.addEventListener("click",()=>{
+    overlay.style.display="none";
+    init(2);
+});
+threePlayerButton.addEventListener("click",()=>{
+    overlay.style.display="none";
+    init(3);
+});
+fourPlayerButton.addEventListener("click",()=>{
+    overlay.style.display="none";
+    init(4);
+});
+let currentPlayer;
+function init(n){
+noOfPlayers=n;
+noOfAlive= noOfPlayers;
+for(let i=0;i<noOfPlayers;i++){
+let player={
+    name : `player${i}`,
+    color : playerColor[i],
+    alive : true ,
+    points : 0
+}
+players.push(player);
+}
+currentPlayer = players[playerIndex];
+if(noOfPlayers==2){
+    yellowPointsIndicator.remove();
+    greenPointsIndicator.remove();
+}
+else if(noOfPlayers==3){
+    greenPointsIndicator.remove();
+}
+gridElements.forEach(function(grid){
+    grid.addEventListener("click",clickListener);
+})
+pauseResumeButton.addEventListener("click",()=>{
+    
+    if(paused===false){
+    paused=true;
+    currinfo = info.textContent;
+    clearInterval(playerTimerInterval);
+    clearInterval(gameTimerInterval);
+    info.textContent="Game is Paused";
+    pauseResumeButton.textContent="RESUME";
+}  
+     else{
+     paused=false;
+     gameTimerInterval=setInterval(gameTimerIntervalFunction,1000);
+     playerTimerInterval=setInterval(playerTimerIntervalFunction,1000);
+     pauseResumeButton.textContent="PAUSE";
+     info.textContent = currinfo;
+    }
+});
+endButton.addEventListener("click",()=>{
+    if(!end){
+    let max = players[0].points;
+    let maxArray = [players[0].color];
+    for(let i=1;i<noOfPlayers;i++){
+        if(players[i].points>max && players[i].alive==true){
+            maxArray=[];
+            maxArray.push(players[i].color);
+            max=players[i].points;
+        }
+        else if(players[i].points==max && players[i].alive==true){
+            maxArray.push(players[i].color);
+        }
+    }
+    if(maxArray.length==1){
+        setTimeout(()=>{
+                window.alert(`${maxArray[0]} has won the game`);
+
+            },500);
+        info.textContent=`${maxArray[0]} Player has won`;
+    }
+    else if(maxArray.length==2){
+        setTimeout(()=>{
+                window.alert(`${maxArray[0]} and ${maxArray[1]} has won the game`);
+
+            },500);
+        info.textContent=`${maxArray[0]} and ${maxArray[1]} has won`;
+    }
+    else if(maxArray.length==3){
+        setTimeout(()=>{
+                window.alert(`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won the game`);
+
+            },500);
+        info.textContent=`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won`;
+    }
+    else if(maxArray.length==4){
+        setTimeout(()=>{
+                window.alert("The game is a Tie");
+
+            },500);
+        info.textContent="The game is a Tie";
+    }
+
+    clearInterval(gameTimerInterval);
+    clearInterval(playerTimerInterval);
+    end=true;
+    endButton.textContent="RESTART";
+    endButton.classList.remove("end");
+    endButton.classList.add("restart");
+    pauseResumeButton.remove();
+}
+else{
+location.reload()
+}
+}); 
+
+}
