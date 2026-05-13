@@ -54,9 +54,9 @@ playerColor = ["red","blue","yellow","green"];
 let players=[];
 let playerIndex=0;
 let info = document.getElementById("turnInfo");
-const clickAudio = new Audio("audios/dogwolf123-retro-zap-sound-01-474786.mp3");
-const wrongClickAudio = new Audio("audios/floraphonic-90s-game-ui-5-185098.mp3");
-const explosionAudio = new Audio("audios/universfield-epic-cinematic-explosion-454857.mp3");
+const clickAudio = new Audio("dogwolf123-retro-zap-sound-01-474786.mp3");
+const wrongClickAudio = new Audio("floraphonic-90s-game-ui-5-185098.mp3");
+const explosionAudio = new Audio("universfield-epic-cinematic-explosion-454857.mp3");
 function switchPlayer(){
     if(!end){
     playerIndex++;

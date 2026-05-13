@@ -29,19 +29,19 @@ body{
     gap: 35px;
 }
 #twoplayer{
-    background-image: url(images/2playerlogo.jpg);
+    background-image: url(2playerlogo.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
 }
 #threeplayer{
-    background-image: url(images/3playerlogo.jpg);
+    background-image: url(3playerlogo.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
 }
 #fourplayer{
-    background-image: url(images/4playerlogo.jpg);
+    background-image: url(4playerlogo.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
