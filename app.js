@@ -122,6 +122,7 @@ eclick(row,j);
 }
 explosionAudio.pause();
 explosionAudio.currentTime=0;
+lightningSound.currentTime=0;
 lightningSound.play();
 }
 
@@ -136,6 +137,7 @@ for(let i=row-1;i<=row+1;i++){
 }
 explosionAudio.pause();
 explosionAudio.currentTime=0;
+bombSound.currentTime=0;
 bombSound.play();
 }
 function portal21(){
@@ -144,6 +146,7 @@ function portal21(){
 eclick(11,5);
 explosionAudio.pause();
 explosionAudio.currentTime=0;
+portalSound.currentTime=0;
 portalSound.play();
     }
 
@@ -154,6 +157,7 @@ function portal22(){
 eclick(2,2);
 explosionAudio.pause();
 explosionAudio.currentTime=0;
+portalSound.currentTime=0;
 portalSound.play();
     }
 
@@ -163,6 +167,7 @@ function portal11(){
     if(j<0.4){
         explosionAudio.pause();
 explosionAudio.currentTime=0;
+portalSound.currentTime=0;
 portalSound.play();
     let k = Math.random();
     if(k<0.5){
@@ -178,6 +183,7 @@ function portal12(){
     if(j<0.4){
 explosionAudio.pause();
 explosionAudio.currentTime=0;
+portalSound.currentTime=0;
 portalSound.play();
 let k = Math.random();
     if(k<0.5){
