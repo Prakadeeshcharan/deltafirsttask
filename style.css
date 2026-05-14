@@ -130,6 +130,19 @@ body{
     align-items: center;
     margin-top: 10px;
 }
+#replayButtons{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height:50px;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+.replayButton{
+height: 40px;
+width: 100px;
+}
 .containerred{
     border: 5px solid rgb(97, 9, 9);
 }
@@ -362,8 +375,22 @@ body{
      position: absolute;
      transform: translateY(-4px);
 }
-
-
+#next{
+    background-image: linear-gradient(brown,rgb(77, 26, 26));
+    border-radius: 25px;
+}
+#previous{
+    background-image: linear-gradient(rgb(21, 75, 21),green);
+    border-radius: 25px;
+}
+#next:hover{
+    background-image: linear-gradient(rgb(147, 58, 58),rgb(115, 46, 46));
+    border: 1.5px solid gray;
+}
+#previous:hover{
+    background-image: linear-gradient(rgb(58, 168, 58),rgb(31, 100, 31));
+    border: 1.5px solid gray;
+}
 #redPoints{
    color: rgb(213, 18, 18);
 }
@@ -387,13 +414,21 @@ body{
     background-image: linear-gradient(blue,rgb(5, 5, 79));
     color: yellow;
 }
+#pauseResume:hover{
+    background-image: linear-gradient(rgb(26, 26, 191),rgb(15, 15, 121));
+    border: 1.5px solid gray;
+}
 .end{
-     border: 1px solid black;
+    border: 1px solid black;
     border-radius: 22px;
     height: 30px;
     width:150px;
     background-image : linear-gradient(red,rgb(97, 7, 7));
     color: white;
+}
+.end:hover{
+background-image : linear-gradient(rgb(212, 31, 31),rgb(119, 17, 17));
+border: 1.5px solid gray;
 }
 .restart{
     border: 1px solid black;
@@ -402,6 +437,10 @@ body{
     width:150px;
     background-image : linear-gradient(green,rgb(4, 62, 4));
     color: white;
+}
+.restart:hover{
+    background-image : linear-gradient(rgb(16, 113, 16),rgb(14, 93, 14));
+    border: 1.5px solid gray;
 }
 #buttons{
     width: 330px;
@@ -420,9 +459,10 @@ body{
     body{
         display: flex;
         flex-direction: column;
-        height: 100vh;
+        min-height: 100vh;
         position: static;
-        padding-bottom: 60px;
+        overflow-y: auto;
+        padding-bottom: 20px;
     }
     #header{
         flex-wrap: wrap;
@@ -487,18 +527,19 @@ body{
     }
     #wrapper{
         height: auto;
-        flex: 1;
+        flex: 0 0 auto;
+        overflow: visible;
         
     }
     #container{
     display: grid;
-    grid-template-columns: repeat(6,min(50px,14vw));
+    grid-template-columns: repeat(6,min(45px,13vw));
     align-items: center;
     margin-top: 10px;
 }
     .grids{
-        width: min(50px, 14vw);
-        height: min(50px, 14vw);
+        width: min(45px, 13vw);
+        height: min(45px, 13vw);
     }
     #welcomeText{
         font-size: 30px;
@@ -512,6 +553,10 @@ body{
         transform: translateY(-140px);
         height: 80px;
         width: 80px;
+    }
+    #replayButtons{
+        margin-top: 10px;
+        margin-bottom: 10px;
     }
 }
 

@@ -111,6 +111,7 @@ for(let i=1;i<=12;i++){
     }
     }
 }
+
 let lightningSound = new Audio("lightningSound.mp3");
 let bombSound = new Audio("bombSound.mp3");
 let portalSound = new Audio("portalSound.mp3"); 
@@ -194,6 +195,163 @@ eclick(3,6);
     }
     }
     
+}
+let noOfMoves=0;
+let currMove = noOfMoves;
+let replay = false;
+let moveHistory = [];
+copyVisual(infoarr,null,null,null);
+function copyVisual(arr,row,col,owner){
+    let visualDisplay=[];
+for(let i=1;i<=12;i++){
+    visualDisplay[i]=[];
+}
+for(let i=1;i<=12;i++){
+    for(let j=1;j<=6;j++){
+        if((i==row&&j==col)){
+            visualDisplay[i][j] = {
+            atoms : arr[i][j].atoms,
+            owner : arr[i][j].owner,
+            clicked : true,
+            whoClicked : owner
+        }
+        }
+        else{
+        visualDisplay[i][j] = {
+            atoms : arr[i][j].atoms,
+            owner : arr[i][j].owner,
+            clicked : null,
+            whoClicked : null
+        }
+    }
+    }
+}
+moveHistory.push(visualDisplay);
+}
+function recreateVisual(n){
+for(let i=1;i<=12;i++){
+    for(let j=1;j<=6;j++){ 
+        document.getElementById(`cell${i}${j}`).style.backgroundImage =
+"linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104))";
+if(n+1<=noOfMoves){
+        if(moveHistory[n+1][i][j].clicked===true){
+            if(moveHistory[n+1][i][j].whoClicked=="red"){
+                document.getElementById(`cell${i}${j}`).style.backgroundImage= "linear-gradient(rgb(106, 4, 4),rgb(26, 19, 19))";
+            }
+            else if(moveHistory[n+1][i][j].whoClicked=="blue"){
+                document.getElementById(`cell${i}${j}`).style.backgroundImage= "linear-gradient(rgb(0,0,255),rgb(12, 12, 105))"
+            }
+            else if(moveHistory[n+1][i][j].whoClicked=="yellow"){
+                document.getElementById(`cell${i}${j}`).style.backgroundImage= "linear-gradient(rgb(255, 251, 0),rgb(172, 170, 16))"
+            }
+            else if(moveHistory[n+1][i][j].whoClicked=="green"){
+                document.getElementById(`cell${i}${j}`).style.backgroundImage= "linear-gradient(rgb(9, 235, 24),rgb(12, 118, 12))"
+            }
+        }
+    }
+        document.getElementById(`cell${i}${j}`).innerHTML="";
+        if(moveHistory[n][i][j].owner=="lightning"){
+            let lightningImg = document.createElement("img");
+            lightningImg.src="lightning.png"
+            lightningImg.classList.add("lightning");
+            document.getElementById(`cell${i}${j}`).append(lightningImg);
+        }
+        else if(moveHistory[n][i][j].owner=="bomb"){
+            let bombImg = document.createElement("img");
+            bombImg.src="bombimage.png";
+            bombImg.classList.add("bomb");
+            document.getElementById(`cell${i}${j}`).append(bombImg);
+        }
+        else if(moveHistory[n][i][j].owner=="portal11" || moveHistory[n][i][j].owner=="portal12"){
+            let portalImg = document.createElement("img");
+            portalImg.src = "portal1image.png";
+            portalImg.classList.add("portal");
+            document.getElementById(`cell${i}${j}`).append(portalImg);
+        }
+        else if(moveHistory[n][i][j].owner=="portal21" || moveHistory[n][i][j].owner=="portal22"){
+            let portalImg = document.createElement("img");
+            portalImg.src = "portal2image.png";
+            portalImg.classList.add("portal");
+            document.getElementById(`cell${i}${j}`).append(portalImg);
+        
+    }
+    else{
+        if(moveHistory[n][i][j].atoms===1){
+        let atom = document.createElement("div")
+        if(moveHistory[n][i][j].owner==="red"){
+            atom.classList.add("redAtom1")
+        }
+        else if(moveHistory[n][i][j].owner==="blue"){
+            atom.classList.add("blueAtom1")
+        }
+        else if(moveHistory[n][i][j].owner==="yellow"){
+            atom.classList.add("yellowAtom1")
+        }
+        else if(moveHistory[n][i][j].owner==="green"){
+            atom.classList.add("greenAtom1")
+        }
+        
+        document.getElementById(`cell${i}${j}`).append(atom);
+    }
+    else if (moveHistory[n][i][j].atoms===2){
+        let atom1 = document.createElement("div");
+        let atom2 = document.createElement("div");
+        if(moveHistory[n][i][j].owner==="red"){
+            atom1.classList.add("redAtomRight2");
+            atom2.classList.add("redAtomLeft2");
+        }
+        else if(moveHistory[n][i][j].owner==="blue"){
+         atom1.classList.add("blueAtomRight2");
+            atom2.classList.add("blueAtomLeft2");
+        }
+        else if(moveHistory[n][i][j].owner==="yellow"){
+         atom1.classList.add("yellowAtomRight2");
+            atom2.classList.add("yellowAtomLeft2");
+        }
+        else if(moveHistory[n][i][j].owner==="green"){
+         atom1.classList.add("greenAtomRight2");
+            atom2.classList.add("greenAtomLeft2");
+        }
+        document.getElementById(`cell${i}${j}`).append(atom1);
+        document.getElementById(`cell${i}${j}`).append(atom2);
+
+
+    }
+    else if(moveHistory[n][i][j].atoms===3){
+        let atom1 = document.createElement("div");
+        let atom2 = document.createElement("div");
+        let atom3 = document.createElement("div");
+        if(moveHistory[n][i][j].owner==="red"){
+            atom1.classList.add("redAtomRight3");
+            atom2.classList.add("redAtomLeft3");
+            atom3.classList.add("redAtomTop3");
+        }
+        else if(moveHistory[n][i][j].owner==="blue"){
+            atom1.classList.add("blueAtomRight3");
+            atom2.classList.add("blueAtomLeft3");
+            atom3.classList.add("blueAtomTop3");
+        }
+        else if(moveHistory[n][i][j].owner==="yellow"){
+            atom1.classList.add("yellowAtomRight3");
+            atom2.classList.add("yellowAtomLeft3");
+            atom3.classList.add("yellowAtomTop3");
+        }
+        else if(moveHistory[n][i][j].owner==="green"){
+            atom1.classList.add("greenAtomRight3");
+            atom2.classList.add("greenAtomLeft3");
+            atom3.classList.add("greenAtomTop3");
+        }
+        document.getElementById(`cell${i}${j}`).append(atom1);
+        document.getElementById(`cell${i}${j}`).append(atom2);
+        document.getElementById(`cell${i}${j}`).append(atom3);
+    
+        
+    }
+
+        }
+    
+    }
+}
 }
 let noOfPlayers;
 
@@ -339,6 +497,9 @@ function firstclick(row,col){
     
         
     }
+    noOfMoves++;
+    currMove++;
+    copyVisual(infoarr,row,col,currentPlayer.color);
     switchPlayer();
     }
     else{
@@ -489,6 +650,9 @@ function click(row,col){
       }
     }
     checkAliveAndWinner();
+    noOfMoves++;
+    currMove++;
+    copyVisual(infoarr,row,col,currentPlayer.color);
     switchPlayer();
     wrongClick=0;
     }
@@ -652,6 +816,9 @@ function eclick(row,col){
 let check=0;
 let gridElements = document.querySelectorAll(".grids");
 function clickListener(){
+if(replay){
+    return;
+}
 if(paused){
      wrongClickAudio.currentTime=0;
         wrongClickAudio.play();
@@ -857,6 +1024,8 @@ fourPlayerButton.addEventListener("click",()=>{
     overlay.style.display="none";
     init(4,360);
 });
+const previousButton = document.getElementById("previous");
+const nextButton = document.getElementById("next");
 let currentPlayer;
 function init(n,t){
 noOfPlayers=n;
@@ -889,7 +1058,9 @@ gridElements.forEach(function(grid){
     grid.addEventListener("click",clickListener);
 })
 pauseResumeButton.addEventListener("click",()=>{
-    
+    if(replay){
+        return;
+    }
     if(paused===false){
     paused=true;
     currinfo = info.textContent;
@@ -907,6 +1078,9 @@ pauseResumeButton.addEventListener("click",()=>{
     }
 });
 endButton.addEventListener("click",()=>{
+    if(replay){
+        return;
+    }
     if(!end){
     let max = players[0].points;
     let maxArray = [players[0].color];
@@ -961,5 +1135,32 @@ else{
 location.reload()
 }
 }); 
+previousButton.addEventListener("click",()=>{
+    if(currMove>0){
+    replay=true;
+    currMove--;
+    recreateVisual(currMove);
+    clearInterval(gameTimerInterval);
+    clearInterval(playerTimerInterval);
+    }
+})
+nextButton.addEventListener("click",()=>{
+if(currMove<noOfMoves){
+currMove++;
+if(currMove==noOfMoves){
+    replay=false;
+    if(!end){
+    gameTimerInterval=setInterval(gameTimerIntervalFunction,1000);
+    playerTimerInterval=setInterval(playerTimerIntervalFunction,1000);
+}   for(let i=1;i<=12;i++){
+    for(let j=1;j<=6;j++){ 
+        document.getElementById(`cell${i}${j}`).style.backgroundImage =
+"linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104))";
+    }
+}
+}
+recreateVisual(currMove);
+}
+})
 
 }
