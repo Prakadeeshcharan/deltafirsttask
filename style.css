@@ -3,7 +3,7 @@ body{
     background-image: url(https://www.shutterstock.com/image-vector/8bit-pixel-art-retro-game-600nw-2598115175.jpg);
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    height: 100vh;
+    min-height: 100vh;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -75,8 +75,21 @@ body{
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-
-
+}
+.lightning{
+    position: absolute;
+    height: 40px;
+    width: 40px;
+}
+.bomb{
+    position: absolute;
+    height: 35px;
+    width: 35px;
+}
+.portal{
+    position: absolute;
+    height: 50px;
+    width: 50px;
 }
 #header{
     display: flex;
@@ -394,17 +407,14 @@ body{
     width: 330px;
     display: flex;
     justify-content: space-evenly;
-    margin-left: auto;
-    margin-right: 10px;
 }
-#buttonAndTurnInfo{
+#buttonContainer{
+    width: 100%;
     display: flex;
+    justify-content: flex-end;
+    margin-right: 10px;
     align-items: center;
-    justify-content: center;
-    flex-wrap: nowrap;
-    height: auto;
     margin-top: 10px;
-    position: relative;
 }
 @media screen and (max-width:910px){
     body{
@@ -412,13 +422,16 @@ body{
         flex-direction: column;
         height: 100vh;
         position: static;
-        padding-bottom: 50px;
+        padding-bottom: 60px;
     }
     #header{
         flex-wrap: wrap;
         height: auto;
         justify-content: flex-start;
         padding: 6px 10px;
+        display: flex;
+        flex-direction: column;
+        height: auto;
     }
     #leftheader{
         width: 100%;
@@ -444,9 +457,9 @@ body{
     }
     #rightheader{
         width: 100%;
-        justify-content: space-between;
+        justify-content: center;
         gap: 0;
-        height: 40px;
+        height: auto;
         align-items: center;
         flex-wrap: wrap;
     }
@@ -469,6 +482,9 @@ body{
         border-bottom: 2px solid black;
 
     }
+    #buttonContainer{
+        margin-top: 0;
+    }
     #wrapper{
         height: auto;
         flex: 1;
@@ -483,6 +499,19 @@ body{
     .grids{
         width: min(50px, 14vw);
         height: min(50px, 14vw);
+    }
+    #welcomeText{
+        font-size: 30px;
+        margin-left: 50%;
+        transform: translateX(-50%);
+    }
+    #overlayText{
+        font-size: 20px;
+    }
+    .overlayButton{
+        transform: translateY(-140px);
+        height: 80px;
+        width: 80px;
     }
 }
 
