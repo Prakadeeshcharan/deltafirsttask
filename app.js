@@ -42,11 +42,152 @@ for(let i=1;i<=12;i++){
 }
 for(let i=1;i<=12;i++){
     for(let j=1;j<=6;j++){
+        
+        if(i==5&&j==4 || i==8&&j==3 ||i==12&&j==1){
+            infoarr[i][j]={
+                atoms:0,
+                owner : "lightning"
+            }
+            let lightningImg = document.createElement("img");
+            lightningImg.src="lightning.png"
+            lightningImg.classList.add("lightning");
+            document.getElementById(`cell${i}${j}`).append(lightningImg);
+        }
+        else if(i==1&&j==6 || i==3&&j==2 || i==10&&j==5){
+            infoarr[i][j]={
+                atoms:0,
+                owner: "bomb"
+            }
+            let bombImg = document.createElement("img");
+            bombImg.src="bombimage.png";
+            bombImg.classList.add("bomb");
+            document.getElementById(`cell${i}${j}`).append(bombImg);
+        }
+        else if(i==10&&j==2){
+            infoarr[i][j]={
+                atoms : 0,
+                owner : "portal12"
+            }
+            let portalImg = document.createElement("img");
+            portalImg.src = "portal1image.png";
+            portalImg.classList.add("portal");
+            document.getElementById(`cell${i}${j}`).append(portalImg);
+        }
+        else if(i==3&&j==5){
+            infoarr[i][j]={
+                atoms : 0,
+                owner : "portal11"
+            }
+            let portalImg = document.createElement("img");
+            portalImg.src = "portal1image.png";
+            portalImg.classList.add("portal");
+            document.getElementById(`cell${i}${j}`).append(portalImg);
+        }
+        else if(i==1&&j==1){
+            infoarr[i][j]={
+                atoms : 0,
+                owner : "portal21"
+            }
+            let portalImg = document.createElement("img");
+            portalImg.src = "portal2image.png";
+            portalImg.classList.add("portal");
+            document.getElementById(`cell${i}${j}`).append(portalImg);
+        }
+        else if(i==12&&j==6){
+            infoarr[i][j]={
+                atoms : 0,
+                owner : "portal22"
+            }
+            let portalImg = document.createElement("img");
+            portalImg.src = "portal2image.png";
+            portalImg.classList.add("portal");
+            document.getElementById(`cell${i}${j}`).append(portalImg);
+        }
+        else{
         infoarr[i][j]={
             atoms : 0,
             owner : null
         }
     }
+    }
+}
+let lightningSound = new Audio("lightningSound.mp3");
+let bombSound = new Audio("bombSound.mp3");
+let portalSound = new Audio("portalSound.mp3"); 
+let gameOverSound = new Audio("gameOverSound.wav");
+function lightning(row,col){
+    infoarr[row][col].owner=null;
+for(let j=1;j<=6;j++){
+eclick(row,j);
+}
+explosionAudio.pause();
+explosionAudio.currentTime=0;
+lightningSound.play();
+}
+
+function bomb(row,col){
+infoarr[row][col].owner=null;
+for(let i=row-1;i<=row+1;i++){
+    for(let j=col-1;j<=col+1;j++){
+        if((i>=1&&i<=12) && (j>=1&&j<=6)){
+            eclick(i,j);
+        }
+    }
+}
+explosionAudio.pause();
+explosionAudio.currentTime=0;
+bombSound.play();
+}
+function portal21(){
+    let j = Math.random();
+    if(j<0.4){
+eclick(11,5);
+explosionAudio.pause();
+explosionAudio.currentTime=0;
+portalSound.play();
+    }
+
+}
+function portal22(){
+    let j = Math.random();
+    if(j<0.4){
+eclick(2,2);
+explosionAudio.pause();
+explosionAudio.currentTime=0;
+portalSound.play();
+    }
+
+}
+function portal11(){
+    let j = Math.random();
+    if(j<0.4){
+        explosionAudio.pause();
+explosionAudio.currentTime=0;
+portalSound.play();
+    let k = Math.random();
+    if(k<0.5){
+     eclick(10,1);
+    }
+else{
+eclick(10,3);
+}
+    }
+}
+function portal12(){
+    let j = Math.random();
+    if(j<0.4){
+explosionAudio.pause();
+explosionAudio.currentTime=0;
+portalSound.play();
+let k = Math.random();
+    if(k<0.5){
+eclick(3,4);
+    }
+    else{
+eclick(3,6);
+    }
+    }
+    
 }
 let noOfPlayers;
 
@@ -383,6 +524,25 @@ function explode(row,col){
      
 }
 function eclick(row,col){
+    if(infoarr[row][col].owner=="lightning"){
+        lightning(row,col);
+    }
+    else if(infoarr[row][col].owner=="bomb"){
+        bomb(row,col);
+    }
+    else if(infoarr[row][col].owner=="portal21"){
+         portal21();
+    }
+    else if(infoarr[row][col].owner=="portal22"){
+        portal22();
+    }
+    else if(infoarr[row][col].owner=="portal11"){
+        portal11();
+    }
+    else if(infoarr[row][col].owner=="portal12"){
+        portal12();
+    }
+    else {
     infoarr[row][col].owner = currentPlayer.color;
     infoarr[row][col].atoms++;
     if(currentPlayer.color==="red"){
@@ -479,7 +639,7 @@ function eclick(row,col){
     
         
     }
-    
+}
 }
 
 
@@ -531,7 +691,7 @@ if(check===1){
 }
 }
 
-let gameTimer = 180;
+let gameTimer;
 let playerTimer = 15;
 let gameTimerInfo = document.getElementById("gameTimer");
 let playerTimerInfo = document.getElementById("playerTimer");
@@ -589,14 +749,14 @@ if(gameTimer==0){
                 window.alert(`${maxArray[0]} and ${maxArray[1]} has won the game`);
 
             },500);
-        info.textContent=`${maxArray[0]} and ${maxArray[2]} has won`;
+        info.textContent=`${maxArray[0]} and ${maxArray[1]} has won`;
     }
     else if(maxArray.length==3){
         setTimeout(()=>{
                 window.alert(`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won the game`);
 
             },500);
-        info.textContent=`${maxArray[0]},${maxArray[2]} and ${maxArray[2]} has won`;
+        info.textContent=`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won`;
     }
     else if(maxArray.length==4){
         setTimeout(()=>{
@@ -681,20 +841,27 @@ let threePlayerButton = document.getElementById("threeplayer");
 let fourPlayerButton = document.getElementById("fourplayer");
 twoPlayerButton.addEventListener("click",()=>{
     overlay.style.display="none";
-    init(2);
+    init(2,180);
 });
 threePlayerButton.addEventListener("click",()=>{
     overlay.style.display="none";
-    init(3);
+    init(3,240);
 });
 fourPlayerButton.addEventListener("click",()=>{
     overlay.style.display="none";
-    init(4);
+    init(4,360);
 });
 let currentPlayer;
-function init(n){
+function init(n,t){
 noOfPlayers=n;
 noOfAlive= noOfPlayers;
+gameTimer=t;
+if(t==240){
+    gameTimerInfo.textContent="04:00";
+}
+else if(t==360){
+    gameTimerInfo.textContent="06:00";
+}
 for(let i=0;i<noOfPlayers;i++){
 let player={
     name : `player${i}`,
