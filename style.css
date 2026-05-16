@@ -1,3 +1,137 @@
+@font-face {
+    font-family: byteBounce;
+    src: url("ByteBounce.ttf");
+}
+@font-face {
+    font-family: fortnite;
+    src: url("Fortnite.ttf");
+}
+@font-face {
+    font-family: leviathans;
+    src: url("Leviathans.ttf");
+}
+@font-face {
+    font-family: starCrush;
+    src: url("StarCrush.ttf");
+}
+@font-face {
+    font-family:astrozTrial ;
+    src: url("AstrozTrial.ttf");
+}
+@font-face {
+    font-family: pixelPurl;
+    src: url("PixelPurl.ttf");
+}
+@font-face {
+    font-family: yoster;
+    src: url("yoster.ttf");
+}
+@font-face {
+    font-family: gamePaused;
+    src: url("GamePausedDEMO.otf");
+}
+@font-face {
+    font-family: pixelGame;
+    src: url("PixelGame.otf");
+}
+@font-face {
+    font-family: pixelon;
+    src: url("Pixelon.ttf");
+}
+@keyframes placingAtoms{
+    from{
+     transform: scale(0.8);
+    }
+    to{
+     transform: none;
+    }
+}
+.placingAtoms{
+    animation: placingAtoms 0.3s ease;
+}
+@keyframes explosion1{
+    0%{
+        transform: rotate(-30deg);    
+    }
+    17.5%{
+       transform: rotate(30deg);
+    }
+    35%{
+       transform: rotate(-30deg);
+    }
+    52.5%{
+       transform: rotate(30deg);
+    }
+    70%{
+        transform : scale(1.5);
+    }
+    100%{
+        transform: none;
+    }
+
+}
+.explosion1{
+    animation: explosion1 0.2s ease;
+}
+@keyframes eclick{
+    from{
+     transform: scale(0.7);
+    }
+    to{
+     transform: none;
+    }
+}
+.eclick{
+    animation: eclick 0.3s ease;
+}
+@keyframes lightningAnimation{
+from{
+    background-image: linear-gradient(rgb(255, 242, 0),rgb(152, 141, 15));
+    transform: scale(0.7);
+}
+to{
+    background-image:linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104));
+    transform: none;
+}
+}
+.lightningAnimation{
+    animation: lightningAnimation 0.5s ease;
+}
+@keyframes bombAnimation{
+    from{
+        background-image: linear-gradient(rgb(29, 27, 27),rgb(42, 39, 39));
+        transform: scale(1.3);
+    }
+    to{
+        background-image:linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104));
+        transform: none;
+    }
+}
+.bombAnimation{
+    animation: bombAnimation 0.5s ease;
+}
+@keyframes portalSend {
+    from { transform: scale(0.8);
+     }
+    to { 
+        transform: none; 
+    }
+}
+.portalSend {
+    animation: portalSend 1s ease;
+}
+
+@keyframes portalReceive {
+    from {
+         transform: scale(1.2);
+     }
+    to { 
+        transform: none;
+     }
+}
+.portalReceive {
+    animation: portalReceive 1s ease;
+}
 body{
     margin: 0;
     background-image: url(https://www.shutterstock.com/image-vector/8bit-pixel-art-retro-game-600nw-2598115175.jpg);
@@ -15,7 +149,7 @@ body{
     width: 100%;
     height: 100%;
     z-index: 999;
-    background-color: rgba(0, 0, 0, 0.9);
+    background-color: rgba(0, 0, 0, 0.95);
     display: flex;
     justify-content: space-evenly ;
     align-items: center;
@@ -59,22 +193,27 @@ body{
     
 }
 #welcomeText{
-    font-size: 45px;
+    font-size: 47px;
     transform: translateY(-50px);
     color: rgb(206, 17, 17);
+    font-family: fortnite , sans-serif;
 }
 #overlayText{
     transform: translateY(-100px);
     color: rgb(23, 197, 87);
+    font-family: byteBounce , sans-serif;
+    font-size: 43px;
 }
 #chnrxn{
     margin: 0;
     justify-self: left;
+    font-family: starCrush , sans-serif;
 }
 #turnInfo{
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
+    font-family: yoster,sans-serif;
 }
 .lightning{
     position: absolute;
@@ -109,24 +248,25 @@ body{
 
 #rightheader p{
     margin:0px;
-    padding: 0px 20px
+    padding: 0px 20px;
+    font-family: fortnite;
+    font-size: 18px;
 }
 .grids{
     background-image:linear-gradient(rgb(30, 184, 182),rgb(5, 81, 104));
-    height:50px;
-    width:50px;
+    height:45px;
+    width:45px;
     border:1px solid black;
     box-sizing: border-box;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-
 }
 
 #container{
     display: grid;
-    grid-template-columns: repeat(6,50px);
+    grid-template-columns: repeat(6,45px);
     align-items: center;
     margin-top: 10px;
 }
@@ -138,6 +278,7 @@ body{
     height:50px;
     gap: 25px;
     margin-bottom: 30px;
+    margin-top: 10px;
 }
 .replayButton{
 height: 40px;
@@ -161,6 +302,7 @@ width: 100px;
     align-items: center;
     flex: 1;
     min-height: 0;
+    margin-top: 20px;
 }
 
 .grids:hover{
@@ -378,10 +520,14 @@ width: 100px;
 #next{
     background-image: linear-gradient(brown,rgb(77, 26, 26));
     border-radius: 25px;
+    font-family: pixelGame , sans-serif;
+    font-size: 30px;
 }
 #previous{
     background-image: linear-gradient(rgb(21, 75, 21),green);
     border-radius: 25px;
+    font-family: pixelGame , sans-serif;
+    font-size: 30px;
 }
 #next:hover{
     background-image: linear-gradient(rgb(147, 58, 58),rgb(115, 46, 46));
@@ -413,6 +559,8 @@ width: 100px;
     width:150px;
     background-image: linear-gradient(blue,rgb(5, 5, 79));
     color: yellow;
+    font-family: pixelGame , sans-serif;
+    font-size: 25px;
 }
 #pauseResume:hover{
     background-image: linear-gradient(rgb(26, 26, 191),rgb(15, 15, 121));
@@ -425,6 +573,8 @@ width: 100px;
     width:150px;
     background-image : linear-gradient(red,rgb(97, 7, 7));
     color: white;
+    font-family: pixelGame , sans-serif;
+    font-size: 25px;
 }
 .end:hover{
 background-image : linear-gradient(rgb(212, 31, 31),rgb(119, 17, 17));
@@ -454,6 +604,115 @@ border: 1.5px solid gray;
     margin-right: 10px;
     align-items: center;
     margin-top: 10px;
+}
+#leaderboardOverlay{
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    left: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 999;
+    position: fixed;
+    display: none;
+}
+#leaderboard{
+    display: flex;
+    background-color: gray;
+    flex-direction: column;
+    height: auto;
+    width: 40%;
+
+}
+#gameover{
+    color: rgb(255, 0, 0);
+    font-family: pixelPurl , sans-serif;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 50px;
+}
+.leaderboardPoints{
+    display: flex;
+    justify-content: space-evenly;
+    height: 60px;
+    width: 100%;
+    align-items: center;
+    margin: 0;
+    font-family: pixelon ,sans-serif;
+    font-size: 35px;
+}
+#leaderboardClose{
+    height: 40px;
+    width: 120px;
+    border-radius: 25px;
+    font-family: pixelGame , sans-serif;
+    font-size: 20px;
+}
+#gold{
+    background-image: linear-gradient(gold,rgb(139, 122, 22));
+}
+#silver{
+    background-image: linear-gradient(silver,rgb(90, 83, 83));
+}
+#bronze{
+    background-image: linear-gradient(#db8c3c,#8f5b26);
+}
+#goldMedalImage{
+    height: 60px;
+    width: 60px;
+}
+#silverMedalImage{
+    height: 60px;
+    width: 60px;
+    transform: translateX(-3px);
+}
+#bronzeMedalImage{
+    height: 60px;
+    width: 60px;
+}
+#loserPosition{
+height: auto;
+width: 60px;
+transform: translateX(20px);
+}
+#leaderboardClose{
+    background-image: linear-gradient(rgb(0, 255, 225),rgb(15, 140, 125));
+}
+.playbackButtons{
+    display: none;
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+}
+#playPlayback{
+    background-image: url("playButton.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+#pausePlayback{
+    background-image: url("pauseButton.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: none;
+}
+#prevPlayback{
+    background-image: url("prevbutton.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: none;
+}
+#nextPlayback{
+    background-image: url("nextButton.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: none;
+}
+#speedPlayback{
+    background-image: linear-gradient(white,rgb(195, 185, 185));
+    border: none;
 }
 @media screen and (max-width:910px){
     body{
@@ -543,8 +802,9 @@ border: 1.5px solid gray;
     }
     #welcomeText{
         font-size: 30px;
-        margin-left: 50%;
-        transform: translateX(-50%);
+        align-self: flex-start;
+        margin-left: 20px;
+        
     }
     #overlayText{
         font-size: 20px;
@@ -557,6 +817,9 @@ border: 1.5px solid gray;
     #replayButtons{
         margin-top: 10px;
         margin-bottom: 10px;
+    }
+    #leaderboard{
+        width: 90%;
     }
 }
 

@@ -24,10 +24,10 @@
     <div id="rightheader">
     <p>Game timer:<span id="gameTimer">03:00</span></p>
     <p>Player timer:<span id="playerTimer">0:15</span></p>
-    <p>red:  <span id="redPoints"></span>  </p>
-    <p>blue:  <span id="bluePoints"></span>  </p>
-    <p id="yellowPointsIndicator">yellow: <span id="yellowPoints"></span> </p>
-    <p id="greenPointsIndicator">green: <span id="greenPoints"></span> </p>
+    <p>red:  <span id="redPoints" class="pointsCount"></span> </p>
+    <p>blue:  <span id="bluePoints" class="pointsCount"></span> </p>
+    <p id="yellowPointsIndicator" class="pointsCount">yellow: <span id="yellowPoints"></span> </p>
+    <p id="greenPointsIndicator" class="pointsCount">green: <span id="greenPoints"></span> </p>
     </div>
     </div>
     <div id="buttonContainer">
@@ -44,6 +44,23 @@
     <div id="replayButtons">
         <button id="previous" class="replayButton">PREV</button>
         <button id="next" class="replayButton">NEXT</button>
+        <button id="playPlayback" class="playbackButtons"></button>
+        <button id="pausePlayback" class="playbackButtons"></button>
+        <button id="prevPlayback" class="playbackButtons"></button>
+        <button id="nextPlayback"class="playbackButtons"></button>
+        <button id="speedPlayback" class="playbackButtons">1x</button>
+    </div>
+    <div id="leaderboardOverlay">
+        <h1 id="gameover">GAME OVER</h1>
+         <div id="leaderboard">
+        <h2 id="gold" class="leaderboardPoints"> <img id="goldMedalImage" src="goldMedal.png" alt="GOLD"> <span id="goldName"></span><span id="goldPoints"></span></h2>
+        <h2 id="silver" class="leaderboardPoints"> <img id="silverMedalImage" src="silverMedal.png" alt="SILVER"><span id="silverName"></span><span id="silverPoints"></span></h2>
+        <h2 id="bronze" class="leaderboardPoints"><img id="bronzeMedalImage" src="bronzeMedal.png" alt="BRONZE"><span id="bronzeName"></span><span id="bronzePoints"></span></h2>
+        <h2 id="loser" class="leaderboardPoints"><span id="loserPosition">#4</span><span id="loserName">green</span><span id="loserPoints"></span></h2>
+        </div>
+        <div id="leaderboardButtons">
+            <button id="leaderboardClose">CLOSE</button>
+        </div>
     </div>
 <script src="app.js"></script>
 </body>

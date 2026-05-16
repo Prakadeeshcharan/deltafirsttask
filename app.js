@@ -118,8 +118,9 @@ let portalSound = new Audio("portalSound.mp3");
 let gameOverSound = new Audio("gameOverSound.wav");
 function lightning(row,col){
     infoarr[row][col].owner=null;
+    
 for(let j=1;j<=6;j++){
-eclick(row,j);
+eclick(row,j,"lightning");
 }
 explosionAudio.pause();
 explosionAudio.currentTime=0;
@@ -132,7 +133,7 @@ infoarr[row][col].owner=null;
 for(let i=row-1;i<=row+1;i++){
     for(let j=col-1;j<=col+1;j++){
         if((i>=1&&i<=12) && (j>=1&&j<=6)){
-            eclick(i,j);
+            eclick(i,j,"bomb");
         }
     }
 }
@@ -144,7 +145,7 @@ bombSound.play();
 function portal21(){
     let j = Math.random();
     if(j<0.4){
-eclick(11,5);
+eclick(11,5,"portal21");
 explosionAudio.pause();
 explosionAudio.currentTime=0;
 portalSound.currentTime=0;
@@ -155,7 +156,7 @@ portalSound.play();
 function portal22(){
     let j = Math.random();
     if(j<0.4){
-eclick(2,2);
+eclick(2,2,"portal22");
 explosionAudio.pause();
 explosionAudio.currentTime=0;
 portalSound.currentTime=0;
@@ -172,10 +173,10 @@ portalSound.currentTime=0;
 portalSound.play();
     let k = Math.random();
     if(k<0.5){
-     eclick(10,1);
+     eclick(10,1,"portal11");
     }
 else{
-eclick(10,3);
+eclick(10,3,"portal11");
 }
     }
 }
@@ -188,13 +189,23 @@ portalSound.currentTime=0;
 portalSound.play();
 let k = Math.random();
     if(k<0.5){
-eclick(3,4);
+eclick(3,4,"portal12");
     }
     else{
-eclick(3,6);
+eclick(3,6,"portal12");
     }
     }
     
+}
+const allAnimations = ["placingAtoms", "explosion1", "eclick", "lightningAnimation", "bombAnimation","portalSend","portalReceive"];
+function animate(element , animation){
+    allAnimations.forEach(function(eachAnimation){
+        element.classList.remove(eachAnimation);
+    });
+    element.style.animation= "none";
+    element.offsetWidth;
+    element.style.animation="";
+    element.classList.add(animation);
 }
 let noOfMoves=0;
 let currMove = noOfMoves;
@@ -401,7 +412,7 @@ function firstclick(row,col){
     currentPlayer.alive=true;
     clickAudio.currentTime=0;
     clickAudio.play();
-
+    animate(document.getElementById(`cell${row}${col}`),"placingAtoms");
     if(infoarr[row][col].atoms===1){
         let atom = document.createElement("div")
         if(currentPlayer.color=="red"){
@@ -545,9 +556,6 @@ for(let k=0;k<noOfPlayers;k++){
     }
 }
 if(count>=noOfPlayers-1){
- setTimeout(function(){
-            window.alert(`${players[x].color} has won the game!`);
-        },500)
         info.textContent=`${players[x].color} player has Won`;
         clearInterval(playerTimerInterval);
         clearInterval(gameTimerInterval);
@@ -561,6 +569,15 @@ if(count>=noOfPlayers-1){
     container.classList.remove("containeryellow");
     container.classList.remove("containergreen");
     container.classList.add(`container${players[x].color}`);
+    if(playerTimer!=0){
+    leaderboardDisplay();
+    previousButton.remove();
+    nextButton.remove();
+    playbackButtons.forEach(function(button){
+        button.style.display="inline-block";
+    });
+    currinfo=info.textContent;
+    }
 }
 
 }
@@ -578,6 +595,7 @@ function click(row,col){
     }
     else{
         infoarr[row][col].owner=currentPlayer.color;
+        animate(document.getElementById(`cell${row}${col}`),"placingAtoms");
         if (infoarr[row][col].atoms===2){
         let atom1 = document.createElement("div");
         let atom2 = document.createElement("div");
@@ -680,20 +698,20 @@ function explode(row,col){
      infoarr[row][col].atoms=0;
      document.getElementById(`cell${row}${col}`).innerHTML='';
      if(row+1<=12){
-        eclick(row+1,col);
+        eclick(row+1,col,null);
      }
      if(row-1>=1){
-        eclick(row-1,col);
+        eclick(row-1,col,null);
      }
      if(col+1<=6){
-        eclick(row,col+1);
+        eclick(row,col+1,null);
      }
      if(col-1>=1){
-        eclick(row,col-1);
+        eclick(row,col-1,null);
      }
-     
+     animate(document.getElementById(`cell${row}${col}`),"explosion1");
 }
-function eclick(row,col){
+function eclick(row,col,powerup){
     if(infoarr[row][col].owner=="lightning"){
         lightning(row,col);
     }
@@ -738,6 +756,32 @@ function eclick(row,col){
         explode(row,col);
         return;
     }
+    if(powerup=="lightning"){
+    animate(document.getElementById(`cell${row}${col}`),"lightningAnimation");
+}
+else if(powerup=="bomb"){
+    animate(document.getElementById(`cell${row}${col}`),"bombAnimation");
+}
+else if(powerup=="portal11"){
+    animate(document.getElementById("cell35"),"portalSend");
+    animate(document.getElementById("cell102"),"portalReceive");
+}
+else if(powerup=="portal12"){
+    animate(document.getElementById("cell102"),"portalSend");
+    animate(document.getElementById("cell35"),"portalReceive");
+}
+else if(powerup=="portal21"){
+    animate(document.getElementById("cell11"),"portalSend");
+    animate(document.getElementById("cell126"),"portalReceive");
+}
+else if(powerup=="portal22"){
+    animate(document.getElementById("cell126"),"portalSend");
+    animate(document.getElementById("cell11"),"portalReceive");
+}
+else{
+    animate(document.getElementById(`cell${row}${col}`),"eclick");
+}
+    
     if(infoarr[row][col].atoms===1){
         let atom = document.createElement("div")
         if(currentPlayer.color==="red"){
@@ -911,31 +955,15 @@ if(gameTimer==0){
         }
     }
     if(maxArray.length==1){
-        setTimeout(()=>{
-                window.alert(`${maxArray[0]} has won the game`);
-
-            },500);
         info.textContent=`${maxArray[0]} Player has won`;
     }
     else if(maxArray.length==2){
-        setTimeout(()=>{
-                window.alert(`${maxArray[0]} and ${maxArray[1]} has won the game`);
-
-            },500);
         info.textContent=`${maxArray[0]} and ${maxArray[1]} has won`;
     }
     else if(maxArray.length==3){
-        setTimeout(()=>{
-                window.alert(`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won the game`);
-
-            },500);
         info.textContent=`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won`;
     }
     else if(maxArray.length==4){
-        setTimeout(()=>{
-                window.alert("The game is a Tie");
-
-            },500);
         info.textContent="The game is a Tie";
     }
 
@@ -946,6 +974,13 @@ if(gameTimer==0){
     endButton.classList.remove("end");
     endButton.classList.add("restart");
     pauseResumeButton.remove();
+    leaderboardDisplay();
+    previousButton.remove();
+    nextButton.remove();
+    playbackButtons.forEach(function(button){
+        button.style.display="inline-block";
+    });
+    currinfo=info.textContent;
 }
 }
 
@@ -1027,6 +1062,71 @@ fourPlayerButton.addEventListener("click",()=>{
 const previousButton = document.getElementById("previous");
 const nextButton = document.getElementById("next");
 let currentPlayer;
+function leaderboardDisplay(){
+let pointsArray= [];
+    for(let i=0;i<noOfPlayers;i++){
+         pointsArray.push(players[i]);
+    }
+pointsArray.sort((a,b)=>b.points-a.points);
+for(let i=0;i<noOfPlayers;i++){
+    if(i==0){
+        document.getElementById("goldName").textContent=pointsArray[i].color;
+        document.getElementById("goldPoints").textContent=pointsArray[i].points;
+    }
+    else if(i==1){
+document.getElementById("silverName").textContent=pointsArray[i].color;
+document.getElementById("silverPoints").textContent=pointsArray[i].points;
+    }
+    else if(i==2){
+        document.getElementById("bronzeName").textContent=pointsArray[i].color;
+        document.getElementById("bronzePoints").textContent=pointsArray[i].points;
+    }
+    else if(i==3){
+        document.getElementById("loserName").textContent=pointsArray[i].color;
+        document.getElementById("loserPoints").textContent=pointsArray[i].points;
+    }
+}
+document.getElementById("leaderboardOverlay").style.display="flex";
+}
+const playPlayback = document.getElementById("playPlayback");
+const pausePlayback = document.getElementById("pausePlayback");
+const prevPlayback = document.getElementById("prevPlayback");
+const nextPlayback = document.getElementById("nextPlayback");
+const speedPlayback = document.getElementById("speedPlayback");
+let playbackButtons = document.querySelectorAll(".playbackButtons");
+let playbackInterval;
+let playbackMove=0;
+let playback = false;
+let playbackEnd = false;
+function playbackFunction(){
+if(playbackMove>noOfMoves){
+    playbackEnd =true;
+    playback=false;
+    info.textContent=currinfo;
+    clearInterval(playbackInterval);
+    playbackMove=0;
+    return;
+}
+if(playbackEnd==false){
+playback=true;
+info.textContent="Replay Mode";
+recreateVisual(playbackMove);
+playbackMove++;
+}
+else{
+    playbackEnd=false;
+    playbackFunction();
+}
+}
+function playbackIntervalFunction(){
+if(speedPlayback.textContent=="1x"){
+playbackInterval=setInterval(playbackFunction, 700);
+}
+else{
+    playbackInterval=setInterval(playbackFunction, 350);
+}
+
+}
 function init(n,t){
 noOfPlayers=n;
 noOfAlive= noOfPlayers;
@@ -1050,9 +1150,12 @@ currentPlayer = players[playerIndex];
 if(noOfPlayers==2){
     yellowPointsIndicator.remove();
     greenPointsIndicator.remove();
+    document.getElementById("bronze").remove();
+    document.getElementById("loser").remove();
 }
 else if(noOfPlayers==3){
     greenPointsIndicator.remove();
+    document.getElementById("loser").remove();
 }
 gridElements.forEach(function(grid){
     grid.addEventListener("click",clickListener);
@@ -1078,7 +1181,7 @@ pauseResumeButton.addEventListener("click",()=>{
     }
 });
 endButton.addEventListener("click",()=>{
-    if(replay){
+    if(replay && !end){
         return;
     }
     if(!end){
@@ -1095,31 +1198,15 @@ endButton.addEventListener("click",()=>{
         }
     }
     if(maxArray.length==1){
-        setTimeout(()=>{
-                window.alert(`${maxArray[0]} has won the game`);
-
-            },500);
         info.textContent=`${maxArray[0]} Player has won`;
     }
     else if(maxArray.length==2){
-        setTimeout(()=>{
-                window.alert(`${maxArray[0]} and ${maxArray[1]} has won the game`);
-
-            },500);
         info.textContent=`${maxArray[0]} and ${maxArray[1]} has won`;
     }
     else if(maxArray.length==3){
-        setTimeout(()=>{
-                window.alert(`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won the game`);
-
-            },500);
         info.textContent=`${maxArray[0]},${maxArray[1]} and ${maxArray[2]} has won`;
     }
     else if(maxArray.length==4){
-        setTimeout(()=>{
-                window.alert("The game is a Tie");
-
-            },500);
         info.textContent="The game is a Tie";
     }
 
@@ -1130,6 +1217,14 @@ endButton.addEventListener("click",()=>{
     endButton.classList.remove("end");
     endButton.classList.add("restart");
     pauseResumeButton.remove();
+    leaderboardDisplay();
+    previousButton.remove();
+    nextButton.remove();
+    playbackButtons.forEach(function(button){
+        button.style.display="inline-block";
+    });
+    currinfo=info.textContent;
+
 }
 else{
 location.reload()
@@ -1161,6 +1256,93 @@ if(currMove==noOfMoves){
 }
 recreateVisual(currMove);
 }
+})
+
+document.getElementById("leaderboardClose").addEventListener("click",()=>{
+    document.getElementById("leaderboardOverlay").style.display="none";
+})
+playPlayback.addEventListener("click",()=>{
+    if(!playback){
+    playbackIntervalFunction();
+    }
+    
+})
+pausePlayback.addEventListener("click",()=>{
+    if(playback){
+        playback = false;
+        info.textContent="Replay Paused";
+        clearInterval(playbackInterval);
+    }
+})
+prevPlayback.addEventListener("click",()=>{
+    clearInterval(playbackInterval);
+    if(playbackMove==0 && !playback && !playbackEnd){
+        playbackMove=noOfMoves;
+    }
+    if(playback){
+if(playbackMove>0){
+        playback=false;
+        playbackMove-=2;
+        recreateVisual(playbackMove);    
+    }
+    }
+    else{
+         if(playbackMove>0){
+        playback=false;
+        playbackMove--;
+        recreateVisual(playbackMove);
+         }
+        else if(playbackEnd==true){
+            playback = true;
+            playbackEnd=false;
+            playbackMove=noOfMoves;
+            playbackMove--;
+            recreateVisual(playbackMove);
+        }
+    }
+    
+     
+})
+nextPlayback.addEventListener("click",()=>{
+    clearInterval(playbackInterval);
+    if(playback){
+        if(playbackMove<noOfMoves){
+            playback = false;
+            playbackMove++;
+            recreateVisual(playbackMove);
+        }
+    }
+    else{  
+        if(playbackMove<noOfMoves){
+            playback=false;
+            playbackMove++;
+            recreateVisual(playbackMove);
+        }
+        else if(playbackMove==noOfMoves){
+                playback =false;
+                info.textContent=currinfo;
+                playbackMove=0;
+            }
+  
+        
+    }
+})
+speedPlayback.addEventListener("click",()=>{
+    if(playback){
+if(speedPlayback.textContent=="1x"){
+speedPlayback.textContent="2x";
+clearInterval(playbackInterval);
+playbackInterval = setInterval(playbackFunction,350);
+}
+else {
+    speedPlayback.textContent="1x";
+    clearInterval(playbackInterval);
+    playbackInterval = setInterval(playbackFunction,700);
+}
+    }
+
+
+
 })
 
 }
