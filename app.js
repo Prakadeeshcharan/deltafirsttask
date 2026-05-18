@@ -588,6 +588,22 @@ function click(row,col){
     clickAudio.play();
     infoarr[row][col].atoms++;
     document.getElementById(`cell${row}${col}`).innerHTML="";
+    if(currentPlayer.color==="red"){
+        redIndicator.textContent=Number(redIndicator.textContent)+1;
+        players[0].points+=1;
+      }
+      else if(currentPlayer.color==="blue"){
+        blueIndicator.textContent=Number(blueIndicator.textContent)+1;
+        players[1].points+=1;
+      }
+      else if(currentPlayer.color==="yellow"){
+        yellowIndicator.textContent=Number(yellowIndicator.textContent)+1;
+        players[2].points+=1;
+      }
+      else if(currentPlayer.color==="green"){
+        greenIndicator.textContent=Number(greenIndicator.textContent)+1;
+        players[3].points+=1;
+      }
     if(caparr[row][col]==infoarr[row][col].atoms){
         explode(row,col);
        
@@ -650,22 +666,6 @@ function click(row,col){
     
         
     }
-      if(currentPlayer.color==="red"){
-        redIndicator.textContent=Number(redIndicator.textContent)+1;
-        players[0].points+=1;
-      }
-      else if(currentPlayer.color==="blue"){
-        blueIndicator.textContent=Number(blueIndicator.textContent)+1;
-        players[1].points+=1;
-      }
-      else if(currentPlayer.color==="yellow"){
-        yellowIndicator.textContent=Number(yellowIndicator.textContent)+1;
-        players[2].points+=1;
-      }
-      else if(currentPlayer.color==="green"){
-        greenIndicator.textContent=Number(greenIndicator.textContent)+1;
-        players[3].points+=1;
-      }
     }
     checkAliveAndWinner();
     noOfMoves++;
